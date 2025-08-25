@@ -41,9 +41,10 @@ const SinglePage = () => {
     return <>
         <section>
             {postContent}
-            {String(currentUserId) === String(currentPost?.userId) && (
+            <button onClick={handleEditPost}>Edit Post</button>
+            {/* {String(currentUserId) === String(currentPost?.userId) && (
                 <button onClick={handleEditPost}>Edit Post</button>
-            )}
+            )} */}
         </section>
         <AddNewComment postIdComment = {postId!}/>
         <CommentsList postIdCommet = {postId!}/>

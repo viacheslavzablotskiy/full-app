@@ -6,14 +6,14 @@ const PostLists = () => {
     const {data} = useGetPostsQuery()
 
     const listOfPosts = data?.slice(-10).map(post => (
+        
         <article className="post-excerpt" key={post.id}>
             <Link to={`${post.id}`}>{post.title}</Link>
             <div>
-                <PostAuthor userId = {post.userId.toString()}/>
+                <PostAuthor userId = {String(post.userId)}/>
             </div>
             <p className="post-content">{post.body.substring(0, 100)}</p>
-        </article>
-    ))
+        </article>))
 
     return <section className="posts-list">
         <h2>Posts</h2>

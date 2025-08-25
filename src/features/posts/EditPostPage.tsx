@@ -1,7 +1,8 @@
 import { useNavigate, useParams } from "react-router-dom"
-import { useDeleteCommentMutation, useDeletePostMutation, useGetCommentsQuery, useGetPostsQuery, useUpdatePostMutation } from "../../app/apiSlice";
+import { useDeleteCommentMutation, useDeletePostMutation, useGetCommentsQuery, useGetPostByIdQuery, useGetPostsQuery } from "../../app/apiSlice";
 import type React from "react";
 import SinglePost from "./SinglePost";
+import { usePostUpdateNewMutation } from "../../app/injectedSlice";
 
 
 
@@ -19,9 +20,11 @@ const EditPostPage = () => {
     const {postId} = useParams();
     const {data} = useGetPostsQuery()
     const {data: comments} = useGetCommentsQuery()
-    const [updateCurrentPost] = useUpdatePostMutation()
     const [deleteCurrentPost] = useDeletePostMutation()
     const [deleteComment] = useDeleteCommentMutation()
+    const [updatePostNewVersion] = usePostUpdateNewMutation()
+    const {data: postIdQueryFn} = useGetPostByIdQuery(postId!) // i need this to cashe this id before calling queryFn to work current id, because in this case i will work
+    //undefind
     const navigate = useNavigate()
 
     const currentPost = data?.find(post => post.id === postId)
@@ -38,14 +41,17 @@ const EditPostPage = () => {
         const body = elements.body.value
 
         if (title && body) {
-            try {
-                const editPost = await updateCurrentPost({
+            try {        
+                const editPost = await updatePostNewVersion({
                     id: currentPost?.id!, title: title, body: body, userId: currentPost?.userId!
                 }).unwrap()
+                
                 console.log(editPost);
+                
                 form.reset()
             } catch(err) {
                 console.log(err);
+                
             }
         }
         }

@@ -7,7 +7,6 @@ import type { PartialTypeFormForAuth } from "../features/users/UserSlice";
 import type { AddNewComment, Comment} from "../features/comments/CommentSlice";
 
 
-
 export const apiSlice = createApi({
     reducerPath: 'jsonPlaceholderApi',
     baseQuery: fetchBaseQuery({baseUrl: 'http://localhost:3001/'}),
@@ -15,6 +14,9 @@ export const apiSlice = createApi({
     endpoints: builder => ({
         getPosts: builder.query<Post[], void>({
             query: () => 'posts', providesTags: ['Post']
+        }),
+        getPostById: builder.query<Post, string>({
+            query: (id) => `posts/${id}`, providesTags: ['Post']
         }),
         getUsers: builder.query<User[], void>({
             query: () => 'users', providesTags: ['User']
@@ -99,4 +101,5 @@ export const {
   useDeletePostMutation,
   useAddNewCommentMutation,
   useUpdateUserMutation,
+  useGetPostByIdQuery,
 } = apiSlice;
